@@ -1,0 +1,22 @@
+# Default: everything in one container with the embedded SQLite database.
+# For external PostgreSQL, add the override file:
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up
+services:
+  app:
+    build: .
+    ports:
+      - "7070:7070"
+    environment:
+      IDM_PORT: 7070
+      # First admin, created only on an empty database. CHANGE THESE.
+      IDM_ADMIN_EMAIL: admin@local
+      IDM_ADMIN_PASSWORD: change-me-now
+      # Signing key for session cookies. CHANGE THIS to a long random string.
+      IDM_SESSION_SECRET: change-me-to-a-long-random-secret
+      # Set to "true" when serving behind HTTPS so session cookies are Secure.
+      IDM_COOKIE_SECURE: "false"
+    volumes:
+      - idmdata:/app/data
+
+volumes:
+  idmdata:

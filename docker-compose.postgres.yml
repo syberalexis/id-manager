@@ -1,0 +1,28 @@
+# Override: run id-manager against an external PostgreSQL.
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: idmanager
+      POSTGRES_USER: idm
+      POSTGRES_PASSWORD: idm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idm -d idmanager"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    environment:
+      IDM_DB_URL: postgres://db:5432/idmanager
+      IDM_DB_USER: idm
+      IDM_DB_PASSWORD: idm
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

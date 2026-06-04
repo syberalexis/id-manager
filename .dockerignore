@@ -1,0 +1,10 @@
+.git/
+bin/
+data/
+*.db
+*.db-*
+web/node_modules/
+web/dist/
+.idea/
+.vscode/
+*.md
